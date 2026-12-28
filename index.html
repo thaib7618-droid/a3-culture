@@ -1,0 +1,608 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>A³ 优科数智文化科技有限公司｜游戏出海与数字内容服务</title><meta name="description" content="面向游戏研发与发行团队，提供本地化翻译、多语种玩家服务、海外社区运营和数字内容制作。"><meta property="og:title" content="A³ 优科数智文化科技有限公司｜游戏出海与数字内容服务"><meta property="og:description" content="面向游戏研发与发行团队，提供本地化翻译、多语种玩家服务、海外社区运营和数字内容制作。"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta name="theme-color" content="#0c1422"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#050914;color:#f7f8fc;font:16px Arial,"Microsoft YaHei",sans-serif}body{margin:0}button,a{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-decoration:none;padding:0}button:hover,a:hover{color:#ebce95}header,footer,nav,.row,.bar{display:flex;align-items:center;justify-content:space-between}header{position:absolute;top:0;z-index:3;width:100%;padding:24px 6vw}nav{gap:3vw;font-size:14px}.logo{display:flex;align-items:center;gap:17px;font-weight:bold;letter-spacing:2px}.logo b{font: bold 43px Georgia;color:#efd59e;letter-spacing:-3px}.pill{padding:10px 20px;border:1px solid #ffffff61;border-radius:40px;font-size:14px}
+#stage{height:235vh}.screen{position:sticky;top:0;height:100svh;min-height:550px;overflow:hidden;isolation:isolate}canvas{position:absolute;width:100%;height:100%;z-index:-2;background:radial-gradient(ellipse at 74% 55%,#112347,transparent 62%)}.copy{position:absolute;top:46%;left:7%;transform:translateY(-50%);width:48%}small,.num{font:12px Arial;letter-spacing:3px;color:#e7c889}h1{font-size:clamp(44px,5.4vw,104px);line-height:1.16;letter-spacing:-.04em;margin:26px 0;font-weight:600}p{line-height:1.95;color:#b9c4d8;max-width:400px;font-size:16px}.copy a{display:inline-flex;gap:38px;border-bottom:1px solid #dec18d;padding:12px 0;margin-top:14px;font-size:15px}.bar{position:absolute;bottom:6%;width:86%;left:7%;gap:4vw}.bar button{flex:1;text-align:left;border-top:1px solid #ffffff47;padding-top:18px;color:#a9b3c6;position:relative}.bar button[aria-pressed=true]{color:white;border-color:#efce92}.bar button span{margin-right:18px;font-size:12px;letter-spacing:2px}.bar button:last-child{flex:0 0 42px;width:42px;height:42px;border-radius:50%;border:1px solid #fff6;text-align:center;padding:0}
+main{padding:9vw 7%;background:#f3f1ec;color:#111827}main small{color:#735726}h2{font-size:clamp(32px,4vw,68px);font-weight:500;margin:20px 0 50px}details{border-top:1px solid #1c2e4138;padding:28px 0}summary{display:flex;align-items:center;cursor:pointer;font-size:clamp(20px,2vw,35px);gap:3vw}summary:after{content:'＋';margin-left:auto}details[open] summary:after{content:'−'}details p{color:#465163;max-width:690px;margin-left:5vw}.num{color:#826635}footer{flex-wrap:wrap;gap:25px;padding:60px 7%}footer p{margin:0;font-size:13px}dialog{background:#101928;color:white;border:1px solid #fff4;border-radius:16px;padding:26px;width:min(90vw,400px)}dialog::backdrop{background:#0008}label{display:flex;justify-content:space-between;margin:26px 0}input{accent-color:#c6a36c}#edit{font-size:14px}
+@media(max-width:760px){header{padding:16px 6%}nav a:not(.pill){display:none}.logo{font-size:14px;gap:10px}.logo b{font-size:34px}.copy{top:17%;width:88%;transform:none}h1{font-size:clamp(38px,10vw,60px);margin:16px 0}p{font-size:14px;max-width:82%;margin:6px 0}.copy a{margin-top:0;font-size:14px}.bar{bottom:4%;gap:12px}.bar button{font-size:13px;padding-top:10px}.bar button span{display:block;margin:0 0 6px}.bar button:last-child{flex-basis:34px;height:34px}small{font-size:10px}main{padding:70px 7%}footer{padding:38px 7%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 胶片式章节索引，主视觉保留原先的蓝金光带 */
+:root{--gold:#e7c889;--ink:#070b15}
+.poster{background-image:none;background-size:300% 100%;background-position:var(--pos) center;background-repeat:no-repeat}
+.bar button:not(#pause){display:flex;align-items:center;gap:14px;padding-top:14px;font-size:15px}
+.bar button span{margin:0;color:#d8bf93}
+.bar .poster{display:block;width:42px;aspect-ratio:1/2;height:62px;background-size:300% auto;transition:.45s;filter:saturate(.6);opacity:.72}
+.bar button:is(:hover,[aria-pressed=true]) .poster{filter:none;opacity:1;transform:translateY(-4px)}
+.bar button:not(#pause)::after{content:'↗';margin-left:auto;color:var(--gold);opacity:0}
+.bar button[aria-pressed=true]::after{opacity:1}
+.bar{bottom:4%}.copy{top:44%}.copy p{max-width:min(37vw,385px)}
+main{background:linear-gradient(#050914,#0b1321 75%,#080d18);color:white;padding:7vw 6vw 5vw}
+main small,.num{color:var(--gold)}
+h2{font-size:clamp(30px,3.6vw,64px);margin:16px 0 32px;letter-spacing:.01em}
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3vw}
+.film{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio: .68;text-align:left;color:white;outline-offset:5px}
+.film .poster{position:absolute;inset:0;background-size:100% 100%;width:300%;height:136%;top:-15%;left:var(--offset);z-index:-2;transition:transform 1s;transform-origin:var(--pos) 50%}
+.film:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#0005,transparent 28%,transparent 51%,#050914ef)}
+.film:hover .poster,.film:focus-visible .poster{transform:scale(1.045)}
+.film em{position:absolute;left:8%;top:6%;font:12px Georgia;letter-spacing:2px}
+.film strong{position:absolute;left:8%;bottom:9%;font-size:clamp(20px,2.1vw,42px);font-weight:500}
+.film strong span{display:block;font-size:10px;letter-spacing:.18em;color:#f3d6a8;margin-bottom:10px}
+.film b{position:absolute;right:7%;bottom:9%;font-weight:400;font-size:22px}
+.film[aria-pressed=true]{box-shadow:inset 0 -3px #e9c888}
+.caption{font-size:12px;color:#97a3b8;text-align:right;margin:12px 0 34px;max-width:none}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start;border-block:1px solid #ffffff2b;padding:4vw 0;scroll-margin-top:40px}
+.story h3{font-weight:500;font-size:clamp(24px,2.3vw,42px);line-height:1.5;margin:16px 0 0}
+.story p{margin:0;max-width:none}.steps{color:#ebd4a9;line-height:2;margin-top:20px;font-size:14px}
+footer{background:#080d18;padding:3vw 6vw 6vw}footer h3{font-weight:500}
+@media(max-width:1000px){.bar{gap:2vw}.bar button:not(#pause){gap:9px}.bar button:not(#pause)::after{display:none}.bar .poster{width:34px;height:48px}}
+@media(max-width:760px){.copy{top:15%}.copy p{max-width:85%}.bar button:not(#pause){flex-direction:column;gap:6px;align-items:flex-start;font-size:13px;padding-top:8px}.bar .poster{width:54px;height:36px}.bar button span{display:none}.bar{bottom:3%}.story{grid-template-columns:1fr;padding:32px 0}main{padding:62px 6vw 20px}.films{display:flex;gap:14px;overflow:auto;scroll-snap-type:x mandatory;margin:0 -6vw;padding:0 6vw 10px;scroll-padding:6vw}.film{flex:none;width:70vw;scroll-snap-align:start}.film strong{font-size:24px}.caption{text-align:left;margin-bottom:22px}footer{padding-bottom:42px}}
+@media(max-height:650px){.bar .poster{display:none}.copy{top:45%}.copy h1{font-size:38px;margin:10px 0}.copy p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.film .poster,.bar .poster{transition:none}}
+
+.chapter{padding:7vw 7%}#service,#collab,.archive{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+#service{background:radial-gradient(ellipse at 20% 45%,#112959,transparent 51%),#070d18;padding-top:2vw}
+.orbit{position:relative}.orbit svg{width:100%;display:block}.orbit strong{position:absolute;inset:0;display:grid;place-items:center;font:italic clamp(32px,4vw,72px) Georgia;color:#ffdfab;text-shadow:1px 2px 16px #091636}
+#rings{transition:transform .8s ease}#pathway{display:flex;gap:2vw;border-bottom:1px solid #ffffff35}
+#pathway button{padding:0 0 14px;color:#a3aec3;font-size:14px}
+#pathway button[aria-pressed=true]{color:#f1d296;border-bottom:2px solid}
+#response{min-height:205px}#response h3{font-weight:500;font-size:22px;margin:28px 0 8px}
+#history{background:#edece7;color:#131d33}#history small,#history .num{color:#725526}
+#history p{max-width:none;color:#47546c;margin:0}#history .credit{font-size:14px;max-width:680px}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin:4vw 0 5vw;color:#45536b;font-size:14px}
+.figures b{display:block;font:normal 5vw Georgia;color:#172e59;margin-bottom:10px}
+.figures sup{font-size:.55em}.archive{margin:25px 0 0 5%;align-items:start}.archive small{display:block;margin-bottom:6px;letter-spacing:1px}
+#collab{background:linear-gradient(123deg,#0b1d40,#070d18 66%)}#brief label{margin:0 0 12px;align-items:center;color:#d1daeb;font-size:14px}
+textarea,select{background:#0c1527;color:white;font:inherit;padding:12px;border:1px solid #ffffff42;border-radius:4px}
+textarea{width:100%;resize:vertical;min-height:106px;margin-bottom:20px}output{font-size:12px;color:#d7c499}#brief .row{flex-wrap:wrap;gap:12px}
+@media(max-width:960px){nav{gap:16px;font-size:13px}.chapter{padding:70px 6%}#collab{grid-template-columns:1fr}.figures{margin:36px 0}}
+@media(max-width:760px){#service,.archive{grid-template-columns:1fr}.orbit{width:min(80vw,360px);margin:auto}#pathway{gap:7vw}.figures{grid-template-columns:1fr;gap:16px}.figures div{display:grid;grid-template-columns:38% 1fr;align-items:center}.figures b{font-size:32px;margin:0}.archive{margin-left:0}.chapter h2{margin-bottom:20px}#service{gap:16px}.chapter p{max-width:none}#response{min-height:0}#brief label{flex-wrap:wrap;gap:10px}#history summary{font-size:18px}nav a[href="#history"]{display:block}nav .pill{padding:8px 12px}nav{gap:10px}}
+@media(max-width:370px){nav a[href="#history"]{display:none}}
+@media(prefers-reduced-motion:reduce){#rings{transition:none}}
+#about{background:#0b1321;display:grid;grid-template-columns:2fr 3fr;gap:5vw;align-items:start;border-bottom:1px solid #ffffff20}
+#about h2{font-size:clamp(26px,3.2vw,60px);line-height:1.42;margin-top:22px}
+#about p{max-width:45em;margin:0 0 1.15em;color:#c3cee0;line-height:1.95}
+#about p:first-child{font-size:clamp(18px,1.55vw,26px);color:#f1f2f5;line-height:1.7}
+.copy h1{font-size:clamp(38px,4.9vw,94px)}
+@media(max-width:760px){#about{grid-template-columns:1fr;gap:0}#about h2 br{display:none}#about h2{font-size:clamp(19px,5.45vw,28px)}.copy h1{font-size:9vw}nav a[href="#history"]{display:none}nav a[href="#about"]{display:block}.bar button:not(#pause){font-size:12px}}
+@media(max-width:364px){nav a[href="#about"]{display:none}}
+
+#sample{display:grid;grid-template-columns:1.5fr 1fr;gap:8vw;border-top:1px solid #ffffff32;padding:44px 0 16px}
+#sample h3{font-size:clamp(22px,2.35vw,42px);font-weight:500;margin:18px 0}
+#sample p,#services p{max-width:none;margin:0}
+.scope ol{list-style:none;margin:14px 0;padding:0;counter-reset:out}
+.scope li{counter-increment:out;border-bottom:1px solid #ffffff28;padding:13px 0;font-size:15px}
+.scope li:before{content:'0' counter(out);font:12px Georgia;color:#cbaa70;margin-right:20px}
+#service{display:flex;position:relative;min-height:clamp(420px,45vw,770px);padding:7vw 6%;background:linear-gradient(90deg,#040b18eb,transparent 78%),url('operations.jpg') center center/cover;align-items:center}
+.feature{max-width:43%}.feature h2{font-size:clamp(36px,4vw,76px);line-height:1.3;margin:20px 0}.feature p{color:#e0e7f4;line-height:1.85}
+.feature button,.heading a{display:inline-block;border-bottom:1px solid #d5b471;padding:10px 0;font-size:15px}
+.credit{position:absolute;bottom:14px;right:4%;font-size:11px;color:white;opacity:.78}
+#ticket{width:min(90vw,600px);padding:clamp(24px,4vw,56px);border:1px solid #ffffff45;border-radius:3px;background:#091629}
+#ticket h2{font-size:clamp(20px,2vw,30px);margin:32px 0 20px}#ticket p{max-width:none;font-size:15px;line-height:1.75}#ticket b{display:block;font-weight:500;color:#e8c786;margin-top:22px}
+#history{padding:7vw 6%;background:#f2f1ed;color:#10203c}
+.heading,#collab{display:flex;justify-content:space-between;align-items:center;gap:32px}
+.heading{margin-bottom:3vw}.heading a{color:#14366b;border-color:#14366b}
+.heading h2,#collab h2{margin-bottom:0}
+#services{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw}
+#services article{padding:30px 0;border-top:1px solid #a8b1bc}
+#services h3{font-size:clamp(20px,1.85vw,35px);font-weight:500;margin:16px 0 10px}
+#services p{font-size:15px;line-height:1.8;min-height:5.4em;color:#40536a}
+#services small,#history small{color:#795c2c}
+#services div{font-size:14px;margin-top:14px;line-height:1.8;color:#1f4273}
+#collab{padding:6vw;background:radial-gradient(ellipse at 85% 145%,#1a3f83,#071329 70%)}
+#collab p{max-width:540px;margin-bottom:0}#collab a{flex:none;padding:17px 26px;background:#f2dfb8;color:#10203c}
+#collab a:hover{background:#fff1d6}
+footer{border-top:1px solid #ffffff24;padding:34px 6%;font-size:14px}
+@media(max-width:760px){
+#sample,#services{grid-template-columns:1fr}
+#sample{padding:26px 0 32px}#service{padding:56vw 6% 54px;background:linear-gradient(0deg,#040b18 29%,transparent 79%),url('operations.jpg') 88% 0/auto 74vw no-repeat,#040b18}
+.feature{max-width:none}.feature h2{font-size:30px}.feature h2 br{display:none}.feature p{max-width:none}
+#history,#collab{padding:52px 6%}.heading,#collab{align-items:flex-start;flex-direction:column;gap:16px}.heading{margin-bottom:30px}#services p{min-height:0}#services article{padding:23px 0}
+footer p{order:3;flex-basis:100%;max-width:100%}
+}
+
+:root{--ice:#8edaff;--jade:#77e4cd;--amber:#f4cd87}
+#history{color:#f6f8ff;background:radial-gradient(ellipse at 95% 16%,#122747,transparent 54%),#080e1d;padding:6vw}
+#history .heading{margin-bottom:42px}#history small,.heading a{color:var(--amber);border-color:#c19e68}
+#history h2 em,#about h2 em,.feature em,main h2 em,#collab h2 em{font-style:normal;color:var(--ice)}
+#history h2:before,main h2:before{display:inline-block;content:'';background:linear-gradient(90deg,var(--amber) 16%,transparent 16% 32%,var(--amber) 32% 54%,transparent 54% 70%,var(--amber) 70%);height:.72em;width:.45em;transform:skew(-18deg);margin:0 .45em 0 .1em}
+#about{background:linear-gradient(120deg,#09111f,#101f37)}
+#about p strong{color:var(--ice);font-weight:500}#about p b{color:var(--amber);font-weight:500}
+#about .mark{display:flex;gap:12px;align-items:center;color:#9fc5f0;margin-top:22px;font:12px monospace;letter-spacing:2px}
+.mark:before{content:'';width:52px;height:2px;background:linear-gradient(90deg,#488fff,#e4c381)}
+#deck{display:grid;grid-template-columns:1fr 1.16fr;gap:4vw;align-items:stretch}
+#skills{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#skills button{display:flex;align-items:center;text-align:left;gap:13px;padding:14px 12px;color:#dce8fa;border:1px solid #273950;background:#0b1527;position:relative;font-size:clamp(14px,1.17vw,21px);transition:background .25s}
+#skills svg{width:27px;flex:none;color:var(--accent)}
+#skills button[aria-pressed=true],#skills button:hover{background:linear-gradient(112deg,color-mix(in srgb,var(--accent) 15%,#081226),#0d1a30);border-color:var(--accent);color:white}
+#skills button[aria-pressed=true]:before{position:absolute;right:0;top:0;content:'';border:6px solid transparent;border-right-color:var(--accent);border-top-color:var(--accent)}
+#readout{padding:34px;min-height:366px;border-top:2px solid var(--accent);background:linear-gradient(115deg,#101d32 50%,transparent),radial-gradient(#88bcf32c 1px,transparent 1px) 0 0/14px 14px,#101d32;position:relative;isolation:isolate;overflow:hidden}
+#readout:after{content:'';position:absolute;right:-112px;top:-137px;width:310px;height:310px;border-radius:50%;border:1px dashed var(--accent);box-shadow:0 0 0 16px #96cafa15,0 0 0 32px #96cafa11;opacity:.4;z-index:-1}
+#readout svg{position:absolute;right:7%;top:26px;width:57px;color:var(--accent);opacity:.76}
+#readout small{color:var(--accent);font:12px monospace;letter-spacing:1.4px}
+#readout h3{font-weight:500;font-size:clamp(23px,2.2vw,36px);margin:18px 0}
+#readout p{color:#d2dded;font-size:16px;line-height:1.82;margin:0 0 13px}
+#readout p.note{font-size:14px;color:#aac3de}
+#loot{border-top:1px solid #ffffff26;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 19px;margin-top:22px}
+#loot span{font-size:14px;color:var(--accent)}#loot span:before{content:'◇';margin-right:6px}
+#readout h4{margin:24px 0 -10px;font-size:13px;color:var(--amber);font-weight:400;letter-spacing:2px}
+#sample h3{color:var(--case)}.scope li:before{color:var(--case)}
+#sample p,.feature p,#collab p{line-height:1.85}
+.film:nth-child(1) strong span{color:var(--ice)}.film:nth-child(2) strong span{color:#ffbea9}.film:nth-child(3) strong span{color:var(--jade)}
+.copy h1 span{color:var(--ice)}
+@media(max-width:1100px){#deck{gap:22px;grid-template-columns:.92fr 1.1fr}#skills button{flex-direction:column;justify-content:center;text-align:center;gap:9px;padding:12px 3px}#readout{padding:24px}#readout svg{width:38px;top:42px}}
+@media(max-width:760px){#deck{grid-template-columns:1fr;gap:16px}#skills{grid-template-columns:repeat(4,1fr);gap:5px}#skills button{font-size:12px;line-height:1.4;padding:10px 2px}#skills svg{width:22px}#readout{min-height:0;padding:24px 18px}#readout p{font-size:15px}#history{padding:54px 5%}#history .heading{margin-bottom:24px;gap:8px}#about .mark{display:none}nav a[href="#about"]{display:none}nav a[href="#history"]{display:block}#history h2{font-size:26px}#skills button span{max-width:5em}#readout small{font-size:11px}}
+
+/* 首页章节索引 */
+.screen .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:0;bottom:5.6%;align-items:center;--index:0}
+.screen .bar:before,.screen .bar:after{content:"";position:absolute;bottom:0;left:0;pointer-events:none;height:1px;width:calc(100% - 80px);background:#c4d4ee33}
+.screen .bar:after{width:calc((100% - 80px)/3);background:#e7cb96;transform:translateX(calc(100% * var(--index)));transition:transform .6s cubic-bezier(.22,.68,.12,1)}
+.screen .bar button:not(#pause){display:flex;flex-direction:row;align-items:baseline;gap:14px;padding:13px 0 21px;border:0;letter-spacing:.09em;color:#98a7c2;font-size:clamp(15px,1.23vw,21px);transition:color .3s}
+.screen .bar button:not(#pause)::after{display:none}
+.screen .bar button span{font:italic 16px Georgia;letter-spacing:.04em;color:inherit;display:inline;margin:0}
+.screen .bar button:not(#pause):is([aria-pressed=true],:hover){color:#fff}
+.screen .bar button[aria-pressed=true] span{color:#e7cb96}
+.bar #pause{width:40px;height:40px;display:grid;place-items:center;justify-self:end;color:#dae3fa;border-color:#c6d7f752;margin-bottom:8px}
+#pause:before{content:"";width:5px;height:11px;border-inline:1.5px solid}
+#pause[data-paused=true]:before{width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid;margin-left:3px}
+#work{background:#070e1b;padding-block:6vw}
+#work h2{font-weight:500;font-size:clamp(28px,3vw,60px)}
+#work h2:before{display:none}
+.projects7{display:flex;border-top:1px solid #d5e1fa38}
+.projects7 button{color:#9facbf;padding:22px 0;flex:1;display:flex;text-align:left;gap:18px;align-items:center;font-size:clamp(15px,1.35vw,21px);position:relative}
+.projects7 button span{font:italic 15px Georgia;color:#d0b682}
+.projects7 button[aria-pressed=true]{color:white}
+.projects7 button[aria-pressed=true]:before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:#dec18d}
+#cinematic{position:relative;overflow:hidden;aspect-ratio:5.5;background:#0b1526}
+#cinematic img{position:absolute;left:-37%;width:174%;height:auto;top:50%;transform:translateY(var(--frame,-16.6667%))}
+#sample{border:0;padding-block:32px 0}#sample h3{color:#f2f4fc}#sample p{color:#bdc9dc}#sample .scope li:before{color:#dec18d}
+@media(max-width:760px){
+.screen .bar{bottom:4%;grid-template-columns:repeat(3,1fr) 31px;width:90%;left:5%}
+.screen .bar button:not(#pause){font-size:13px;letter-spacing:.02em;gap:5px;padding-bottom:14px}
+.screen .bar button span{font-size:12px}
+.screen .bar:before{width:calc(100% - 42px)}.screen .bar:after{width:calc((100% - 42px)/3)}
+.bar #pause{width:30px;height:30px;margin-bottom:0}
+#work{padding-block:48px}.projects7 button{font-size:13px;gap:6px;padding:16px 0}.projects7 button span{font-size:12px}
+#cinematic{aspect-ratio:2.5}#cinematic img{width:390%;left:-145%}#cinematic[data-frame="0"] img{left:-38%}
+}
+@media(max-width:365px){.screen .bar button span,.projects7 button span{display:none}}
+@media(prefers-reduced-motion:reduce){.screen .bar:after{transition:none}}
+
+@media(min-width:761px){#cinematic[data-frame="0"] img{left:-4%}}
+#cinematic[data-frame="2"] img{left:-6%}
+
+html{--blue8:#304fbb;--ink8:#181c24;--rule8:#d8dae0;--paper8:#f6f6f4;--amber:#bcc6db;--ice:#e0e5ee;--gold:#c6cee0}
+.logo b{color:#f5f3eb} .copy h1 span{color:#e3e7f0}#en,#work small,.feature small,#collab small{color:#b7c4da}
+.screen .bar:after,.projects7 button[aria-pressed=true]:before{background:#dee4ef}.screen .bar button[aria-pressed=true] span,.projects7 button span,#sample .scope li:before{color:#bdcae5}
+#about,#history,#operations{background:var(--paper8);color:var(--ink8);border-bottom:1px solid var(--rule8)}
+#about p,#history p,#operations p{color:#505865}#about p:first-child,#history h2 em,#about h2 em{color:var(--ink8)}
+#about p strong,#about p b,#about small,#history small,#operations small,#history .heading a{color:var(--blue8);border-color:currentColor}
+#about .mark{color:#646e80}.mark:before{background:#8893a5;height:1px}
+#history h2:before,#readout:after,#skills button[aria-pressed=true]:before,#loot span:before{display:none}
+#skills button,#readout{--accent:var(--blue8)!important}
+#skills button{background:transparent;color:#313943;border:0;border-bottom:1px solid var(--rule8)}
+#skills button svg{color:inherit;width:23px}
+#skills button:hover{background:#e8ecf6;color:var(--blue8)}
+#skills button[aria-pressed=true]{background:var(--blue8);color:white}
+#readout{background:#fff;border:1px solid #e2e4ea;color:var(--ink8)}#readout h3,#readout h4{color:var(--ink8)}#readout p.note{color:#606979}#loot{border-color:var(--rule8)}
+#work,#collab,footer{background:#11151c}#sample{--case:#cad7ef!important}#collab a,#collab a:hover{background:#f1f3f7;color:#191d25}
+#operations{padding:6vw;background:white;font-variant-numeric:tabular-nums}
+#operations h2{margin:20px 0;font-size:clamp(29px,3.7vw,62px);font-weight:550}
+#operations h3{font-size:clamp(21px,2vw,38px);font-weight:550;margin:16px 0 0}
+#operations p{max-width:51em;line-height:1.9;margin:16px 0;font-size:clamp(15px,1.14vw,20px)}
+#operations .intro8{font-size:clamp(17px,1.4vw,23px);max-width:43em}
+.source8{font-size:13px;line-height:1.8;color:#606978;border-left:2px solid var(--blue8);padding-left:14px;margin:25px 0 3vw}
+.cols8,.report8:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding:3vw 0;border-top:1px solid var(--rule8)}
+#operations details{border-top:1px solid var(--rule8)}
+#operations details:last-child{border-bottom:1px solid var(--rule8)}
+#operations summary{display:flex;align-items:center;gap:18px;cursor:pointer;padding:23px 0;font-size:clamp(15px,1.28vw,22px);list-style:none}
+#operations summary span{margin-left:auto;color:#606978;font-size:13px;white-space:nowrap}
+#operations summary:after{content:'+';color:var(--blue8);font:24px Arial}
+#operations details[open] summary:after{content:'−'}
+#operations table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.12vw,19px)}
+#operations :is(th,td,caption){padding:13px 1vw;text-align:right;border-bottom:1px solid var(--rule8);font-weight:400}
+#operations th:first-child{text-align:left}#operations thead,#operations caption{background:#f1f3f8;color:#324676}
+.head8{display:flex;align-items:end;justify-content:space-between;border-top:1px solid var(--rule8);padding:5vw 0 28px;gap:14px;flex-wrap:wrap}
+#months8 button{font-size:15px;padding:10px 16px;color:#454d5d;background:#f0f1f4}
+#months8 button[aria-pressed=true]{color:white;background:var(--blue8)}
+.report8:not([hidden]){background:#f6f7fa;padding:3vw;gap:5vw;border:0;margin-bottom:24px}
+.big8{font:500 clamp(54px,5vw,88px) Arial;margin:20px 0;letter-spacing:-.05em}.big8 span{font-size:16px;letter-spacing:0}
+.line8,.legend8{display:flex;justify-content:space-between;gap:2px}
+.line8 i{height:14px;background:#3555ba}.line8 i:nth-child(2){background:#242e42}.line8 i:last-child{background:#9aaace}
+.legend8{font-size:clamp(12px,1vw,17px);margin:12px 0 24px}.legend8 span:first-child{color:var(--blue8)}
+.count8{display:grid;grid-template-columns:9em 1fr 22px;gap:10px;align-items:center;padding:10px 0;font-size:14px}
+.count8 i{height:6px;background:linear-gradient(to right,#425fae var(--w),#e0e4ee var(--w))}
+.count8 b{text-align:right}.report8 h4{margin:0 0 14px;font-size:16px}
+@media(max-width:760px){#operations{padding:52px 6%}.cols8,.report8:not([hidden]){grid-template-columns:1fr;padding:27px 0;gap:20px}.report8:not([hidden]){padding:22px 4vw}.head8{padding-top:40px}#operations summary{gap:8px}#operations summary span{font-size:11px}#operations small{letter-spacing:1.4px}.legend8{flex-wrap:wrap}.count8{font-size:13px}#operations :is(td,th){font-size:12px}}
+#operations summary:after{margin-left:0}#operations details{padding:0;border-bottom:0}#operations details:last-child{border-bottom:1px solid var(--rule8)}#history .heading a:hover{color:#192649}
+#field9{position:relative;isolation:isolate;overflow:hidden;padding:4.4vw 6vw;background:#131b2b;color:white}
+#field9 svg{position:absolute;right:-4%;top:-17%;width:52%;color:#91b3ff;opacity:.36;z-index:-1;pointer-events:none}
+.ey9{font:13px Arial;letter-spacing:.12em;color:#c4d3f9}
+#field9 h2{font-size:clamp(26px,2.9vw,54px);font-weight:500;margin:15px 0 3vw}
+.fig9{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw}
+.fig9 a{border-top:1px solid #ffffff49;padding:1.4vw 0;font-size:clamp(13px,1.08vw,18px);color:#dce4f6}
+.fig9 span{display:block;color:white;font:500 clamp(46px,5vw,88px)/1.15 Arial;letter-spacing:-.05em;margin-bottom:12px}
+.fig9 em{font:normal .68em Arial;letter-spacing:-.04em;color:#adc3ff}
+.foot9{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:2vw;color:#adb9d1;font-size:13px;line-height:1.6}
+.foot9 a,.fig9 a:hover,.fig9 a:hover span{color:#bfd3ff}
+#bridge9{display:block;margin-top:24px;font-size:14px;line-height:1.65;color:#304fbb}
+#bridge9:hover,.foot9 a:hover{text-decoration:underline}
+#operations [id]{scroll-margin-top:26px}
+.insight9{display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;align-items:center;padding:4vw 0 2vw;border-top:1px solid var(--rule8)}
+#operations .insight9 h3{line-height:1.5}
+.keys9,.month9{font-size:14px;color:#46536a}.keys9{display:flex;gap:25px}
+.keys9 span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px}
+.keys9 span:first-child:before,.plot9 span:first-child{background:#3555ba}
+.keys9 span:nth-child(2):before,.plot9 span:nth-child(2){background:#242e42}
+.keys9 span:nth-child(3):before,.plot9 span:nth-child(3){background:#b3c3e4;color:#192239}
+.month9{margin-top:22px}.month9 b{float:right;color:#192239}.plot9{display:flex;gap:2px;margin-top:9px;color:#fff;text-align:center;font:15px/38px Arial}
+#operations .head8{border-top:0;padding-top:24px}
+#operations .learn9{border-left:2px solid #3555ba;padding-left:16px;color:#263249;margin:0 0 32px}
+@media(max-width:760px){#field9{padding:40px 6vw}#field9 svg{width:84%;top:-2%;right:-32%}#field9 h2{margin-bottom:28px}.fig9{grid-template-columns:1fr 1fr;gap:24px 12px}.fig9 a{font-size:12px;padding:12px 0}.fig9 span{font-size:40px}.foot9{margin-top:18px;font-size:12px}.insight9{grid-template-columns:1fr;gap:12px;padding:35px 0 15px}.plot9{font-size:12px}}
+
+#field9,#history,#operations,#scenes10,#gallery10{background:#f1f4f8;color:#162339}
+#field9,#gallery10,#scenes10{padding:5vw 6vw;border-block:1px solid #dae1eb}
+#field9{background:linear-gradient(116deg,#edf2f9,#e3ebf7)}
+#field9 svg{color:#678dce;opacity:.32}
+#field9 .ey9,#gallery10 .ey9,#scenes10 small,#field9 em,.foot9 a,#field9 a:hover span{color:#3258a4}
+#field9 .fig9 span{color:#182c4a}
+#field9 .fig9 a{border-color:#aec1da;color:#334768}
+#field9 .foot9{color:#53627b}
+#history{background:#f8f9fb}#history #skills button[aria-pressed=true]{background:#294d89}
+#operations{background:#f8f9fb}#operations .report8{background:#eef2f8}
+#scenes10 h2,#gallery10 h2{font-size:clamp(28px,3vw,56px);margin:15px 0 28px;font-weight:550;line-height:1.45}
+#scenes10 p,#gallery10 p{color:#506078;font-size:15px;line-height:1.85;max-width:none}
+.grid10,.files10:not([hidden]){display:grid;gap:1.6vw;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid10 article,.file10{background:white;overflow:hidden;border:1px solid #dee5ee;text-align:left;display:flex;flex-direction:column;color:#162339}
+.photo10{background:url(players10.jpg) center var(--y)/100% auto no-repeat;aspect-ratio:3.04;width:100%}
+.copy10{padding:clamp(18px,2vw,40px);display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.copy10 small{letter-spacing:.1em}.copy10 small[lang=ar]{letter-spacing:0;font-size:16px;line-height:14px}
+.copy10 h3{font-size:clamp(21px,1.7vw,34px);margin:13px 0 21px;font-weight:550}
+.copy10 strong{font-size:15px}.copy10 button{color:#30549b;margin-top:auto;border-top:1px solid #dce2eb;padding-top:18px;width:100%;text-align:left;font-size:14px}
+#gallery10 h2{margin-bottom:6px}
+#filters10{display:flex;gap:4vw;border-bottom:1px solid #c5d1df;margin:25px 0}
+#filters10 button{color:#506078;padding:15px 0;border-bottom:2px solid transparent}
+#filters10 button[aria-pressed=true]{border-color:#345da6;color:#244d99;font-weight:600}
+.files10[data-group='0']:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+.files10:last-of-type:not([hidden]){grid-template-columns:1fr 1fr}
+.file10 span{width:100%;aspect-ratio:1.8;display:grid;place-items:center;overflow:hidden;background:#e8edf4}
+.file10 img{width:100%;height:100%;min-height:0;object-fit:contain;transition:transform .35s}
+.file10:is(.f2,.f15,.f14,.f13) img{object-fit:cover;object-position:center top}
+.file10:is(.f5,.f6,.f7,.f8) img{width:42%;height:auto;border-radius:20%}
+.file10:hover img{transform:scale(1.045)}.file10:hover{border-color:#8da6d0}
+.file10 strong{padding:18px;font-size:16px;font-weight:550}#gallery10 .file10 p{margin:0;padding:0 18px 20px;font-size:14px}
+#light10,.pop10{width:min(92vw,1080px);background:#121e31;border-radius:5px;padding:22px;color:white}
+.pop10{max-width:580px}.pop10 h2{font-size:24px;margin:25px 0}.pop10 p{max-width:none}.pop10 [lang=ar]{font-size:22px;color:white}
+#gallery10 #light10 p{color:#cfdaeb;margin:15px 0 0}#light10 .row{gap:12px;font-size:14px}#light10 button{white-space:nowrap}
+#zoom10{display:flex;overflow:auto;margin:18px 0;max-height:60vh;background:#0b1423}
+#zoom10 img{margin:auto;max-width:100%;max-height:60vh;cursor:zoom-in}
+#zoom10.large img{max-width:none;max-height:none;min-width:120%;cursor:zoom-out}
+@media(max-width:900px){.grid10{grid-template-columns:1fr;gap:18px}.grid10 article{display:grid;grid-template-columns:36% 1fr}.photo10{aspect-ratio:auto;background-size:auto 303%}.grid10 article:first-child .photo10{background-position:29% 0}}
+@media(max-width:760px){#scenes10,#gallery10,#field9{padding:42px 6%}#filters10 button{font-size:13px}#filters10{justify-content:space-between;gap:4px}.files10:not([hidden]),.files10:last-of-type:not([hidden]){grid-template-columns:1fr;gap:14px}.files10[data-group='0']:not([hidden]){grid-template-columns:1fr 1fr}.file10:is(.f2,.f3,.f4,.f15){grid-column:span 2}.file10 strong{font-size:14px;padding:13px}.grid10 article{display:flex}.grid10 .photo10{aspect-ratio:3.04;background-size:100% auto}#light10{padding:13px}#light10 .row{font-size:12px}nav a[href="#gallery10"]{display:none}}
+.file10 span{grid-template: minmax(0,1fr) / minmax(0,1fr)}.file10:is(.f5,.f6,.f7,.f8) img{max-height:90%}#light10 .row{display:flex;justify-content:space-between}#light10 .row button{color:white}
+html{--action:#2456cd;--ink:#101927;scroll-padding-top:78px;--blue8:var(--action)}
+#stage{height:auto}.screen{position:relative;top:auto}
+header{position:fixed;z-index:30;height:70px;padding:0 5vw;background:linear-gradient(#060c19af,transparent);transition:background .24s}
+header.docked,header.expanded{background:#0c1422f7;backdrop-filter:blur(16px);box-shadow:0 1px #ffffff1f}
+header .logo b{font-size:35px}header nav{gap:clamp(14px,2.2vw,42px)}
+header nav a{color:#ced5e3;position:relative;white-space:nowrap;transition:color .18s}
+header nav a:hover,header nav a[aria-current]{color:white}
+header nav a:not(.pill):after{content:'';position:absolute;bottom:-10px;left:0;width:100%;height:2px;background:#91b5ff;transform:scaleX(0);transform-origin:left;transition:transform .22s}
+header nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
+header .pill{padding:9px 15px;border-color:#ffffff59;color:white}
+#menu11{display:none}#progress11{position:absolute;bottom:0;left:0;width:100%;height:2px;transform:scaleX(0);transform-origin:left;background:#658eff}
+.copy a{gap:16px;margin-right:22px;border-color:#ffffff5c}.copy a:hover{color:#bed5ff;border-color:currentColor}
+.copy #route11{color:white;background:#2e5cd5;padding:13px 20px;border:0;border-radius:3px;transition:background .22s}
+.copy #route11:hover{background:#396df0}.copy #route11 span{transition:transform .2s}.copy #route11:hover span{transform:translate(3px,2px)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7ba4ff;outline-offset:4px}
+#history #skills button{transition:background .2s,color .2s;border:1px solid #dbe1eb;background:#f3f6fb}
+#history #skills button:hover{background:#e5edfc;color:var(--action)}
+#history #skills button[aria-pressed=true]{background:var(--action);color:white;border-color:var(--action)}
+#history #skills svg{transition:transform .2s}#skills button:hover svg{transform:translateY(-2px)}
+#readout{border-top:3px solid var(--action)}#bridge9{color:var(--action);font-weight:500}
+#gallery10{background:#111b2b;color:white;border:0}
+#gallery10 .ey9{color:#a6c1fa}#gallery10>p{color:#bcc8da}
+#filters10{margin:28px 0 0;border-color:#ffffff2e;gap:0}
+#filters10 button{color:#b9c9e2;flex:1;text-align:left;font-size:clamp(14px,1.22vw,20px);transition:color .2s}
+#filters10 button[aria-pressed=true],#filters10 button:hover{color:white;border-color:#8bb1ff}
+#filters10 button:before{content:attr(data-n);font:13px monospace;color:#94b6ff;margin-right:14px}
+#feature11{display:grid;grid-template-columns:1.45fr 1fr;align-items:stretch;background:#1a293f;margin-top:24px}
+#cover11{position:relative;overflow:hidden;display:block;background:#0e1725;min-height:285px}
+#cover11 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s}
+#cover11:hover img{transform:scale(1.035)}
+#cover11:after{content:'↗';position:absolute;bottom:16px;right:16px;border:1px solid #ffffff88;border-radius:50%;width:40px;line-height:40px;background:#0a142894;color:white}
+#caption11{padding:clamp(24px,3vw,54px);align-self:center}
+#caption11 small{color:#a9c4fe;letter-spacing:2px}
+#caption11 h3{margin:16px 0;font-size:clamp(22px,2vw,40px);font-weight:500}
+#gallery10 #caption11 p{color:#c7d3e6;line-height:1.8}
+#caption11 a{display:inline-block;color:#c1d9ff;border-bottom:1px solid;margin-top:8px;padding-bottom:6px;font-size:14px}
+#expand11{color:#d8e5ff;display:flex;align-items:center;justify-content:space-between;width:100%;padding:22px 0;border-bottom:1px solid #ffffff36;font-size:15px}
+#expand11:after{content:'＋';font-size:22px}#expand11[aria-expanded=true]:after{content:'−'}
+#gallery10 .files10:not([hidden]){margin-top:24px}
+#gallery10 .file10{background:#1a293f;color:#fff;border-color:#ffffff19}
+#gallery10 .file10:hover{border-color:#90b6ff}#gallery10 .file10 p{color:#c7d3e6}
+#gallery10 .file10 span{background:#202f46}.file10:is(.f3,.f4,.f12) img{background:white}
+#scenes10{background:#edf2f9}.grid10 article{transition:box-shadow .2s,transform .2s}
+.grid10 article:hover{box-shadow:0 10px 24px #17253c0e;transform:translateY(-3px)}
+.copy10 button:hover,#months8 button:hover:not([aria-pressed=true]){color:#1947ce}
+#zoom10:not(.large){touch-action:pan-y pinch-zoom}body:has(dialog[open]){overflow:hidden}
+#operations summary:hover{color:var(--action)}
+@media(max-width:1050px){
+header{height:62px}html{scroll-padding-top:68px}#menu11{display:flex;gap:11px;align-items:center;color:white;padding:12px 0 12px 12px;font-size:14px}
+#menu11:after{content:'☰';font-size:19px}header.expanded #menu11:after{content:'×'}
+header nav{display:none}header.expanded nav{position:absolute;top:100%;left:0;width:100%;background:#0c1422;display:grid;grid-template-columns:1fr 1fr;padding:12px 5vw 26px;gap:0 24px;box-shadow:0 20px 32px #0b17252b}
+header.expanded nav a[href]{display:block;border:0;border-radius:0;border-bottom:1px solid #ffffff20;padding:16px 0;margin:0;font-size:15px}
+header.expanded nav a:after{bottom:0}header.expanded nav a[aria-current]{color:#a4c7ff}
+}
+@media(max-width:760px){
+#feature11{grid-template-columns:1fr}#cover11{min-height:0;aspect-ratio:1.9}#filters10 button:before{display:none}#filters10 button{font-size:13px;text-align:center}
+#caption11{padding:22px}#caption11 h3{margin:9px 0}#gallery10 #caption11 p{margin:8px 0;font-size:14px}
+.copy a{margin-right:12px;gap:8px;font-size:13px}.copy #route11{padding:11px 14px}
+#history #skills button{min-height:80px}#readout{padding:22px}#readout svg{width:32px}
+#gallery10 .files10 .file10:is(.f5,.f6,.f7,.f8) strong{font-size:12px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+.grid10 button.photo10{position:relative;display:block;color:white;text-align:left;isolation:isolate;background-color:#12233b}
+.grid10 button.photo10:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#04132fc9,transparent 64%);z-index:-1}
+.photo10 .play12{position:absolute;bottom:14px;left:16px;display:flex;gap:9px;align-items:center;font-size:14px;font-weight:500}
+.play12:before{content:'▶';display:grid;place-items:center;border:1px solid #ffffffbf;background:#101f3799;border-radius:50%;width:34px;height:34px;font-size:12px;transition:background .2s,transform .2s}
+.photo10:hover .play12:before{background:#2456cd;transform:scale(1.09)}
+
+#cinema12{width:min(94vw,1000px);background:#0c1729;color:#f1f5ff;border:0;border-radius:7px;padding:18px 22px;max-height:94dvh}
+#cinema12::backdrop{background:#040b18df}
+#cinema12 video{display:block;width:100%;aspect-ratio:16/9;max-height:60dvh;margin:15px 0;background:#050e1c}
+#cinema12 button{min-height:40px;color:#e9f0ff}
+#direct12{font-size:13px;color:#bdcce6}
+#list12{display:flex;margin:15px 0;gap:5px}
+#list12 button{flex:1;background:#1b2b46;font-size:15px}
+#list12 button[aria-pressed=true]{background:#2856bd;color:white}
+#list12 button:hover{background:#31599f}
+@media(max-width:760px){#cinema12{padding:10px}#list12 button{font-size:13px}.photo10 .play12{bottom:9px;left:12px;font-size:13px}}
+
+#gallery10 #feature11{margin-top:20px;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+#caption11{padding:clamp(22px,2.5vw,44px);min-height:350px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#caption11 h3{font:600 clamp(32px,3vw,59px)/1.14 "Microsoft YaHei",Arial;margin:18px 0 9px}
+#feature11:is([data-slide="0"],[data-slide="1"]) h3{font:500 clamp(56px,5.3vw,96px)/1 Arial;letter-spacing:-.045em;color:#aac8ff}
+#caption11 strong{font-size:clamp(16px,1.3vw,24px);font-weight:500}
+#feature11 #cover11 img{object-fit:contain}
+#feature11:is([data-slide="0"],[data-slide="1"],[data-slide="4"]) #cover11{background:white}
+#feature11[data-slide="1"] #cover11 img{object-fit:cover;object-position:center 8%}
+#feature11[data-slide="5"] #cover11 img{object-fit:cover}
+#feature11[data-slide="2"] #cover11{background:#303237}
+#meter16{height:2px;background:#33465f}#meter16 i{display:block;width:100%;height:100%;background:#8bbaff;transform-origin:left;transform:scaleX(0)}
+#tools16,#dots16{display:flex;align-items:center}#tools16{gap:6px;padding:8px 0;border-bottom:1px solid #ffffff26}
+#tools16 button{width:40px;height:42px;color:#dbebff;font-size:19px}
+#tools16 button:hover{background:#203453;color:white}
+#dots16{margin-right:auto}#dots16 button{width:32px;display:grid;place-items:center}
+#dots16 button:before{content:'';display:block;background:#6f819c;width:6px;height:6px;border-radius:10px;transition:width .22s}
+#dots16 button[aria-pressed=true]:before{background:#b1cfff;width:23px}
+#tools16 #auto16{font-size:15px}
+@media(max-width:760px){#gallery10 #feature11{grid-template-columns:1fr}#caption11{min-height:255px;padding:18px 20px}#caption11 h3{margin:12px 0 6px}#caption11 small{letter-spacing:.06em}#dots16 button{width:24px}#dots16 button[aria-pressed=true]:before{width:17px}#tools16{gap:0}#tools16 button{width:36px}}
+
+#gallery10 #feature11{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;background:none;aspect-ratio:2.06;min-height:0;position:relative}
+#feature11 #cover11{grid-row:1/3;min-height:0;aspect-ratio:auto}
+#feature11 .sheet17{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;border:1px solid #39485d;background:#1b2a40;color:#f2f6ff}
+#feature11 .sheet17:hover{border-color:#a6c5ff}
+#feature11 .sheet17 .paper17{display:block;position:relative;width:100%;flex:1;min-height:0;overflow:hidden;background:white}
+#gallery10 #feature11 .sheet17 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .3s}
+#feature11 .sheet17[data-file="9"] .paper17{background:#303237}
+#feature11 .sheet17:hover img{transform:scale(1.02)}
+#feature11 .sheet17 .label17{display:flex;align-items:center;justify-content:space-between;padding:0 14px;width:100%;min-height:35px;font-size:13px;text-align:left;line-height:1.4}
+#feature11 #cover11 .label17{min-height:46px;font-size:16px}
+#feature11 .label17:after{content:'↗';color:#a5c7ff}
+#feature11 #cover11:after{display:none}
+#gallery10 #filters10{margin-top:12px}
+#gallery10>p b{font-weight:600;color:white}
+#gallery10>p a{color:#a9c9ff;white-space:nowrap;display:inline-block;margin-left:12px}
+#gallery10 #feature11 .sheet17[data-file="11"] .paper17{background:white}
+#gallery10 #feature11 .sheet17[data-file="0"] img{object-fit:cover}
+@media(max-width:760px){#gallery10 #feature11{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;aspect-ratio:auto;gap:8px}#feature11 #cover11{grid-row:1;grid-column:1/3;aspect-ratio:1.52}#feature11 .sheet17{aspect-ratio:1.34}#feature11 .sheet17 .label17,#feature11 #cover11 .label17{font-size:11px;min-height:29px;padding:0 7px}#feature11 #cover11 .label17{font-size:14px;min-height:36px}#gallery10>p a{margin-left:0}#gallery10 #feature11 .label17:after{margin-left:4px}}
+</style>
+<header><a href="#stage" class=logo><b>A³</b>优科数智</a><button id="menu11" aria-controls="nav11" aria-expanded="false">菜单</button><nav id="nav11" aria-label="主导航"><a href="#about">公司概况</a><a href="#history">业务领域</a><a href="#gallery10">项目图集</a><a href="#scenes10">玩家服务</a><a href="#operations">运营分析</a><a href="#work">项目方案</a><a class=pill href="#collab">商务合作 ↘</a></nav><div id="progress11"></div></header>
+<section id=stage><div class=screen><canvas aria-hidden=true></canvas>
+<div class=copy><small id=en></small><h1></h1><p id=desc></p><a id="route11" href="#history">浏览业务 <span>↘</span></a><a href="#about">了解优科 <span>↘</span></a></div>
+<div class=bar role="group" aria-label="首页章节"><button><span>01</span>游戏出海</button><button><span>02</span>内容营销</button><button><span>03</span>文化影像</button><button id=pause aria-label="暂停动画"></button></div></div></section>
+<section id="about" class="chapter"><div><small>ABOUT　 /　公司概况</small><h2>优科数智<br><em>文化科技有限公司</em></h2><div class="mark">A³　 /　GAME & MEDIA</div></div>
+<div><p>优科数智是一家文化科技企业，专注于<strong>海外游戏运营</strong>与<b>数字内容制作</b>。</p>
+<p>一款游戏发行到新的语言市场，玩家从哪里了解玩法？遇到问题，怎样把反馈送到开发团队手里？优科围绕这两个环节，为研发商和发行商提供<strong>本地化、直播推广、玩家客服与社区运营</strong>服务。</p>
+<p>在内容制作方面，优科为游戏和文化项目策划<b>游戏预告片、品牌宣传片与地方文化影像</b>，并筹划与高校开展数字媒体项目实践。</p></div></section><div id="field9"><svg aria-hidden="true" viewBox="0 0 600 310" fill="none" stroke="currentColor" stroke-width=".85"><path d="M-10 236 C210 -125 310 380 600 25"/><path d="M-10 239 C210 -111 310 365 600 32"/><path d="M-10 242 C210 -97 310 350 600 39"/><path d="M-10 245 C210 -83 310 335 600 46"/><path d="M-10 248 C210 -69 310 320 600 53"/><path d="M-10 251 C210 -55 310 305 600 60"/><path d="M-10 254 C210 -41 310 290 600 67"/><path d="M-10 257 C210 -27 310 275 600 74"/><path d="M-10 260 C210 -13 310 260 600 81"/><path d="M-10 263 C210 1 310 245 600 88"/><path d="M-10 266 C210 15 310 230 600 95"/><path d="M-10 269 C210 29 310 215 600 102"/><path d="M-10 272 C210 43 310 200 600 109"/><path d="M-10 275 C210 57 310 185 600 116"/><path d="M-10 278 C210 71 310 170 600 123"/><path d="M-10 281 C210 85 310 155 600 130"/><path d="M-10 284 C210 99 310 140 600 137"/><path d="M-10 287 C210 113 310 125 600 144"/><path d="M-10 290 C210 127 310 110 600 151"/><path d="M-10 293 C210 141 310 95 600 158"/><path d="M-10 296 C210 155 310 80 600 165"/></svg><div class="ey9">2024　 /　海外游戏运营案例</div><h2>跨市场的玩家服务</h2><div class="fig9"><a href="#network9"><span>1,000<em>+</em></span>长沙与香港两地坐席　↗</a><a href="#network9"><span>9<em></em></span>马来西亚中心服务国家　↗</a><a href="#fees9"><span>7<em>×24</em></span>小时轮班客服　↗</a><a href="#daily9"><span>8<em></em></span>舆情监测平台　↗</a></div><div class="foot9">数据取自 2024 年历史案例，反映当时的项目配置。<a href="#gallery10">进入项目图集　↗</a><a href="#scenes10">玩家服务场景　↗</a><a href="#report9">查看玩家反馈分析　↓</a></div></div><section id="history"><div class="heading"><div><small>GAME SERVICES　/　业务领域</small><h2>游戏出海与<em>玩家社区运营</em></h2></div><a href="A3-services.pdf" download>下载业务简报　↓</a></div>
+<div id="deck"><div id="skills" role="group" aria-label="选择业务查看详情"><button style="--accent:#89d7ff" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-3v-8h5M3 10h5v8H5a2 2 0 0 1-2-2zM19 18q0 4-7 3"/></svg><span>海外游戏客服</span></button><button style="--accent:#8aecd1" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M8 2v3M4 8q3 6 9 8M12 5Q11 13 2 17M12 22l5-13 5 13M14 18h6"/></svg><span>本地化翻译</span></button><button style="--accent:#f0c081" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6"/></svg><span>美术制作</span></button><button style="--accent:#d0b6ff" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4M10 9l4 3-4 3z"/></svg><span>视频制作</span></button><button style="--accent:#89d7ff" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5M4 6H2v12h3M20 6h2v12h-2"/></svg><span>舆情监测</span></button><button style="--accent:#f0c081" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v6M7 21h10"/></svg><span>校园电竞赛事</span></button><button style="--accent:#8aecd1" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>高校校园地推</span></button><button style="--accent:#d0b6ff" aria-controls="readout"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 8l6 4-6 4zM6 6a9 9 0 0 0 0 12M18 6a9 9 0 0 1 0 12M3 3Q-3 12 3 21M21 3q6 9 0 18"/></svg><span>游戏直播</span></button></div>
+<article id="readout" aria-live="polite"><div id="icon"></div><small></small><h3></h3><p></p><p class="note"></p><h4>项目交付</h4><div id="loot"></div><a id="bridge9"></a></article></div></section><section id="gallery10"><div class="ey9">PROJECT ARCHIVE　 /　2024 海外运营案例</div><h2>项目图集</h2><p><b>279 条玩家评论</b>　5 月与 6 月 Facebook 舆情月报、日语社区记录与海外服务地图。<a href="#report9">查看月度分析 ↘</a></p><div id="filters10"><button aria-pressed="true">舆情报表</button><button aria-pressed="false">日语玩家社区</button><button aria-pressed="false">游戏与市场</button></div><div id="feature11" role="region" aria-label="历史项目原图轮播"><button class="sheet17" id="cover11"><span class="paper17"><img src="archive13.png" alt="" loading="lazy"></span><span class="label17"></span></button><button class="sheet17" ><span class="paper17"><img src="archive14.png" alt="" loading="lazy"></span><span class="label17"></span></button><button class="sheet17" ><span class="paper17"><img src="archive11.png" alt="" loading="lazy"></span><span class="label17"></span></button></div><div id="meter16" aria-hidden="true"><i></i></div><div id="tools16"><div id="dots16"></div><button id="prev16" aria-label="上一张">←</button><button id="auto16" aria-label="暂停自动翻页">Ⅱ</button><button id="next16" aria-label="下一张">→</button></div><button id="expand11" aria-expanded="false"></button><div class="files10" hidden><button class="file10 f2" data-img="0"><span><img loading="lazy" src="archive2.jpeg" alt="游戏主题封面"></span><strong>游戏主题封面　↗</strong><p>原项目介绍中的场景视觉。</p></button><button class="file10 f3" data-img="1"><span><img loading="lazy" src="archive3.jpeg" alt="海外服务分布"></span><strong>海外服务分布　↗</strong><p>从长沙、香港到马来西亚，查看项目的跨地区服务布局。</p></button><button class="file10 f4" data-img="2"><span><img loading="lazy" src="archive4.png" alt="区域站点地图"></span><strong>区域站点地图　↗</strong><p>原项目区域布局图。</p></button><button class="file10 f15" data-img="3"><span><img loading="lazy" src="archive15.jpeg" alt="游戏主题尾页"></span><strong>游戏主题尾页　↗</strong><p>原演示资料的游戏主题画面。</p></button><button class="file10 f5" data-img="4"><span><img loading="lazy" src="archive5.png" alt="出海游戏样本 01"></span><strong>出海游戏样本 01　↗</strong></button><button class="file10 f6" data-img="5"><span><img loading="lazy" src="archive6.png" alt="出海游戏样本 02"></span><strong>出海游戏样本 02　↗</strong></button><button class="file10 f7" data-img="6"><span><img loading="lazy" src="archive7.jpeg" alt="出海游戏样本 03"></span><strong>出海游戏样本 03　↗</strong></button><button class="file10 f8" data-img="7"><span><img loading="lazy" src="archive8.png" alt="出海游戏样本 04"></span><strong>出海游戏样本 04　↗</strong></button></div><div class="files10" hidden><button class="file10 f10" data-img="8"><span><img loading="lazy" src="archive10.png" alt="新人入群公告"></span><strong>新人入群公告　↗</strong><p>用日语引导玩家阅读规则、介绍自己，并邀请他们加入 Discord。</p></button><button class="file10 f11" data-img="9"><span><img loading="lazy" src="archive11.png" alt="Discord 频道运营"></span><strong>Discord 频道运营　↗</strong><p>分开设置咨询、游戏交流、攻略讨论与同人创作频道。</p></button><button class="file10 f12" data-img="10"><span><img loading="lazy" src="archive12.png" alt="社区与传播渠道"></span><strong>社区与传播渠道　↗</strong><p>原稿列出的海外平台，涵盖视频、社交媒体与即时通讯。</p></button></div><div class="files10" hidden><button class="file10 f14" data-img="11"><span><img loading="lazy" src="archive14.png" alt="5 月 · 139 条评论"></span><strong>5 月 · 139 条评论　↗</strong><p>保留原表的泰语反馈与中文译文，方便核对玩家对外挂、登录和排位时段的意见。</p></button><button class="file10 f13" data-img="12"><span><img loading="lazy" src="archive13.png" alt="6 月 · 140 条评论"></span><strong>6 月 · 140 条评论　↗</strong><p>按正面和负面反馈统计，进一步拆分卡顿、闪退及计分机制等问题。</p></button></div><dialog id="light10" aria-label="案例原图"><div class="row"><strong></strong><button id="exit10">关闭　×</button></div><div id="zoom10"><img alt=""></div><div class="row"><button id="prev10">← 上一张</button><button id="full10">放大查看</button><button id="next10">下一张 →</button></div><p></p></dialog></section><section id="scenes10"><small>PLAYER SERVICES　 /　玩家服务场景示意</small><h2>从第一次登录到组队开播</h2><div class="grid10"><article><button class="photo10" style="--y:0%" data-film="0" aria-label="播放游戏客服视频"><span class="play12" aria-hidden="true"></span></button><div class="copy10"><small >PLAYER SUPPORT</small><h3>游戏客服</h3><strong>账号异常与登录排查</strong><p>玩家更新后无法登录，客服先核对服务器、设备、游戏版本和报错提示。遇到同类问题集中出现时，合并工单交给技术团队，修复后用玩家熟悉的语言回访。</p><button data-pop="ticket">查看工单示例　↗</button></div></article><article><button class="photo10" style="--y:50%" data-film="1" aria-label="播放游戏陪玩视频"><span class="play12" aria-hidden="true"></span></button><div class="copy10"><small >CO-PLAY</small><h3>游戏陪玩</h3><strong>新手组队与语音带玩</strong><p>按语言、游戏模式与在线时段组队。开局前说明角色分工，对局中提示地图路线和技能配合，结束后复盘关键回合，把新手反复遇到的问题整理成攻略。</p><button data-pop="coop">查看组队流程　↗</button></div></article><article id="stream11"><button class="photo10" style="--y:100%" data-film="2" aria-label="播放阿拉伯语游戏直播视频"><span class="play12" aria-hidden="true"></span></button><div class="copy10"><small lang="ar" dir="rtl">البث المباشر</small><h3>阿拉伯语游戏直播</h3><strong>本地解说与直播互动</strong><p>开播前校对角色名、技能和活动规则。主播用阿拉伯语演示玩法、邀请观众组队，场控收集弹幕提问。直播结束后剪出教学片段，配上从右向左排版的阿语字幕。</p><button data-pop="arab">查看双语台本　↗</button></div></article></div></section>
+<dialog id="cinema12" aria-labelledby="name12"><div class="row"><strong id="name12"></strong><button id="close12" aria-label="关闭视频">关闭　×</button></div><video playsinline controls preload="none" aria-label="服务场景动画，含中文字幕"></video><div id="list12"><button>多语种客服</button><button>组队陪玩</button><button>阿语直播</button></div><a id="direct12" target="_blank" rel="noopener">单独打开 MP4 ↗</a></dialog><dialog id="coop" class="pop10"><button onclick="this.closest('dialog').close()">关闭 ×</button><h2>新手组队体验</h2><p><b>组队前</b>　确认双方的语音语言、角色偏好和本局目标。以双人协作为例，先带新玩家熟悉地图标记。</p><p><b>对局中</b>　第一轮由陪玩示范路线，第二轮交给新玩家带队。遇到失误时用简短提示说明下一步。</p><p><b>对局后</b>　回看一次关键配合，整理技能释放顺序和下一局的练习目标。</p></dialog>
+<dialog id="arab" class="pop10"><button onclick="this.closest('dialog').close()">关闭 ×</button><h2>阿拉伯语直播台本节选</h2><p lang="ar" dir="rtl">أهلًا بالجميع! سنجرّب اليوم طور اللعب الجماعي. أيّ شخصية تفضّلون أن نبدأ بها؟</p><p>欢迎大家！今天我们来体验组队模式。大家想先看哪个角色？</p><p lang="ar" dir="rtl">راقبوا الخريطة الصغيرة. عندما تظهر الإشارة الزرقاء، نتجمّع عند الجسر.</p><p>注意看小地图。蓝色标记出现的时候，我们在桥边集合。</p></dialog><section id="operations">
+<small>FIELD NOTES　 /　2024 海外运营样本</small>
+<h2>从玩家社区到版本反馈</h2>
+<p class=intro8>玩家写下的攻略、直播切片和实战记录，都是玩家创作内容（UGC）。游戏发行后，运营团队如何引导玩家参与、处理问题，再把分散的声音整理成研发能用的信息？</p>
+<div class=source8>以下为过往项目资料，展示运营方法。站点、坐席及历史价格不代表优科现有规模或对外报价。</div>
+<div class=cols8 id=network9><div><small>01　 /　服务网络</small><h3>长沙、香港与马来西亚</h3><p>长沙与香港两处办公点合计超过 1,000 个坐席。马来西亚事业中心面向九个国家，为不同品类的出海游戏提供运营支持。</p><p>美国、日本、韩国、西班牙、葡萄牙、巴西、法国、土耳其、俄罗斯。</p></div><div id=ua9><small>02　 /　发行支持</small><h3>获客素材与玩家服务</h3><p>为研发与发行团队制作三类用户获取（UA）素材。静态广告图突出角色与卖点，纯剪辑视频展示实机玩法，真人实拍呈现玩家体验。</p><p>上线后，海外客服全天候受理问题。舆情团队跟踪各平台讨论，发现风险后核实情况、协调回应并跟进处理结果。</p></div></div>
+<details id=jp9><summary>日语社区如何引导新玩家加入<span>Discord</span></summary><div class="cols8 jp8"><div><small>入口公告　 /　按原场景改写</small><h3 lang="ja">ようこそ！</h3><p lang="ja">まずはルールをお読みください。次に、自己紹介チャンネルで、好きなキャラクターやプレイする時間帯を教えてください。</p></div><div><small>频道安排</small><p><b># ルール</b>　阅读社区规则，了解发言要求。<br><b># 自己紹介</b>　介绍常用角色与在线时段。<br><b># 雑談</b>　交流游戏心得，寻找队友。</p></div></div></details>
+<details id=fees9><summary>九种语言的客服与监测费用<span>历史价格</span></summary><table><caption>人民币 · 元 / 人 / 月</caption><thead><tr><th>语种</th><th>客服 · 7×24 小时</th><th>监测 · 每日一报</th></tr></thead><tbody><tr><th scope=row>英语</th><td>8,500</td><td>1,000 *</td></tr><tr><th scope=row>日语</th><td>14,000</td><td>11,000</td></tr><tr><th scope=row>朝鲜语</th><td>14,000</td><td>13,000</td></tr><tr><th scope=row>西班牙语</th><td>16,000</td><td>13,000</td></tr><tr><th scope=row>葡萄牙语</th><td>16,000</td><td>13,000</td></tr><tr><th scope=row>马来语</th><td>12,000</td><td>11,000</td></tr><tr><th scope=row>法语</th><td>17,000</td><td>13,000</td></tr><tr><th scope=row>土耳其语</th><td>16,000</td><td>13,000</td></tr><tr><th scope=row>俄语</th><td>11,000</td><td>11,000</td></tr></tbody></table><p>* 英语监测费用按原表列示，金额待复核。</p></details>
+<div class="insight9" id="report9"><div><small>FACEBOOK　 /　5 月与 6 月对比</small><h3>评论量几乎不变，<br>负面占比上升约 13 个百分点</h3><p>两个月共记录 279 条评论。6 月负面反馈增加 18 条，同时正面评论减少 9 条，建议减少 8 条。</p></div><div><div class="keys9"><span>正面</span><span>负面</span><span>建议</span></div><div class="month9"><div>5 月　139 条 <b>负面 27%</b></div><div class="plot9"><span style="flex:93">93</span><span style="flex:38">38</span><span style="flex:8">8</span></div></div><div class="month9"><div>6 月　140 条 <b>负面 40%</b></div><div class="plot9"><span style="flex:84">84</span><span style="flex:56">56</span></div></div></div></div><div class=head8><div><small>03　 /　舆情监测</small><h3>玩家评论月报</h3></div><div id=months8><button aria-pressed=true>5 月</button><button aria-pressed=false>6 月</button></div></div>
+<div aria-live=polite><div class=report8 ><div><small>FACEBOOK　 /　05.01 — 05.31</small><div class=big8>139 <span>条评论</span></div><div class=line8><i style="flex:93"></i><i style="flex:38"></i><i style="flex:8"></i></div><div class=legend8><span>正面 93 · 67%</span><span>负面 38 · 27%</span><span>建议 8 · 6%</span></div><p>玩家关心新角色何时上线、排位赛能否恢复全天开放，也在评论区交流实战记录。负面反馈中，外挂和登录问题合计 23 条。</p><p>恢复全天排位赛 7 条，增加控制器系统 1 条。</p></div><div><h4>负面评论分类　/　38 条</h4><div class=count8>催促处理外挂<i style="--w:34.21052631578947%"></i><b>13</b></div><div class=count8>无法登录<i style="--w:26.31578947368421%"></i><b>10</b></div><div class=count8>催促修复缺陷<i style="--w:13.157894736842104%"></i><b>5</b></div><div class=count8>闪退<i style="--w:10.526315789473685%"></i><b>4</b></div><div class=count8>排位时段调整<i style="--w:5.2631578947368425%"></i><b>2</b></div><div class=count8>封禁申诉<i style="--w:5.2631578947368425%"></i><b>2</b></div><div class=count8>综合吐槽<i style="--w:2.6315789473684212%"></i><b>1</b></div><div class=count8>匹配问题<i style="--w:2.6315789473684212%"></i><b>1</b></div></div></div><div class=report8 hidden><div><small>FACEBOOK　 /　06.01 — 06.30</small><div class=big8>140 <span>条评论</span></div><div class=line8><i style="flex:84"></i><i style="flex:56"></i><i style="flex:0"></i></div><div class=legend8><span>正面 84 · 60%</span><span>负面 56 · 40%</span><span>建议 0 · 0%</span></div><p>玩家讨论凤敏皮肤更新、新角色上线时间和全天排位赛。与 5 月相比，评论总量只多了 1 条，负面评论却增加了 18 条。</p><p>当月未记录具体建议。</p></div><div><h4>负面评论分类　/　56 条</h4><div class=count8>无具体问题的批评<i style="--w:69.64285714285714%"></i><b>39</b></div><div class=count8>卡顿<i style="--w:8.928571428571429%"></i><b>5</b></div><div class=count8>催促修复缺陷<i style="--w:7.142857142857143%"></i><b>4</b></div><div class=count8>闪退<i style="--w:7.142857142857143%"></i><b>4</b></div><div class=count8>挂钩音效异常<i style="--w:1.7857142857142858%"></i><b>1</b></div><div class=count8>无法登录<i style="--w:1.7857142857142858%"></i><b>1</b></div><div class=count8>计分机制<i style="--w:1.7857142857142858%"></i><b>1</b></div><div class=count8>封禁申诉<i style="--w:1.7857142857142858%"></i><b>1</b></div></div></div></div>
+<p class=learn9><b>运营建议　</b>5 月有 13 条评论催促处理外挂、10 条反映无法登录，可分别转交安全和技术支持团队。6 月有 39 条负面评论未指明具体问题，适合通过社区追问补充细节，避免把情绪变化直接归因于版本故障。</p><details id=daily9><summary>监测平台与日报内容<span>8 个平台</span></summary><p>X（Twitter）、Facebook、Discord、YouTube、Google、TikTok、Steam、Instagram。</p><p>日报记录当日舆情评价、各平台新增帖子数、官方账号发帖量及评论区新增评论数。按正面、负面与建议分类，附占比图、原帖链接和截图，供发行与研发团队回查。</p></details>
+</section><main id=work><small>SELECTED CONCEPTS　 /　项目方案</small><h2>项目策划与交付</h2><div class="projects7" role="group" aria-label="方案选择"><button class="pick" aria-controls="sample"><span>01</span>游戏出海</button><button class="pick" aria-controls="sample"><span>02</span>内容营销</button><button class="pick" aria-controls="sample"><span>03</span>文化影像</button></div><div id="cinematic" data-frame="0"><img src="studio.jpg" alt="" loading="lazy"></div><article id="sample" aria-live="polite"><div><small id="number"></small><h3 id="question"></h3><p id="answer"></p></div><div class="scope"><small>项目交付</small><ol></ol></div></article></main>
+<section id="service"><div class="feature"><small>PLAYER EXPERIENCE　 /　海外运营</small><h2>海外玩家服务<br><em>与社区运营</em></h2><p>版本更新后，玩家突然无法组队。客服如何确认问题、交给研发排查，再用玩家熟悉的语言回复？</p><button id="showFlow">查看工单处理示例　 ↗</button></div><span class="credit">运营场景示意</span></section>
+<section id="collab"><div><small>PARTNERSHIPS　 /　商务合作</small><h2>项目合作</h2><p>筹备海外发行、校园赛事或文化影像项目时，可先对照业务简报，确认目标市场、制作范围和交付时间。</p></div><a class="pill" href="A3-services.pdf" target="_blank" rel="noopener">查看合作简报　↗</a></section>
+<footer><a class="logo" href="#stage"><b>A³</b>优科数智</a><p>优科数智文化科技有限公司</p><a href="#stage">返回顶部 ↑</a></footer>
+<dialog id="ticket" aria-labelledby="ticketTitle"><div class="row"><small>运营示例　/　非真实工单</small><button aria-label="关闭示例" onclick="this.closest('dialog').close()">关闭 ×</button></div><h2 id="ticketTitle">版本更新后，玩家无法组队</h2><p><b>01　客服受理</b>记录游戏版本、设备与服务器，确认邀请按钮是否显示。请玩家提供已遮盖账号信息的截图。</p><p><b>02　复现与转交</b>按相同步骤测试跨区邀请，对比不同语言界面。将可复现步骤、预期结果和实际画面提交研发团队。</p><p><b>03　回访与归档</b>待修复版本通过验证后，用玩家所选语言回复处理结果，更新知识库并在日报中记录问题状态。</p></dialog>
+<script>
+// ① 每个场景的英文、标题、介绍和主色相
+const scenes=[['A³　/　GLOBAL GAME SERVICES','游戏出海与<br>数字内容服务','优科数智文化科技有限公司面向游戏研发与发行团队，提供本地化、海外推广和玩家运营方案。',216],['A³　/　CONTENT MARKETING','品牌内容与<br>海外传播','从游戏实机画面到海外发行素材，按市场调整剪辑节奏、字幕和配音。',222],['A³　/　CULTURAL FILMS','地方文化与<br>影像制作','以建筑、工艺和地方记忆为线索，为文化机构策划主题短片与展陈影像。',208]]
+const $=q=>document.querySelector(q),cv=$('canvas'),c=cv.getContext('2d'),tabs=[...document.querySelectorAll('.bar button')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+let i=-1,t=0,w,h,paused=reduce,mx=0,my=0,phase=0,dirty=true
+function resize(){w=cv.clientWidth;h=cv.clientHeight;let r=Math.min(devicePixelRatio,1.6);cv.width=w*r;cv.height=h*r;c.setTransform(r,0,0,r,0,0);update();dirty=true}
+
+function update(){dirty=true;let k=Math.round(phase);if(i===k)return;i=k;$('.bar').style.setProperty('--index',i);let s=scenes[i];$('#en').textContent=s[0];$('h1').innerHTML=s[1].replace("<br>","<br><span>")+"</span>";$('#desc').textContent=s[2];tabs.slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(!reduce)$('.copy').animate([{opacity:.1,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:420})}
+
+function state(){tabs[3].dataset.paused=String(paused);tabs[3].setAttribute('aria-label',paused?'播放动画':'暂停动画')}
+tabs[3].onclick=()=>{paused=!paused;state()};state()
+onresize=resize;onpointermove=e=>{if(!paused){mx=e.clientX/w-.5;my=e.clientY/h-.5}}
+
+// ② 通过投影旋转的闭合曲线，画出层叠的空间光带
+let last=0;function draw(now){requestAnimationFrame(draw);if(now-last<32||(!dirty&&(paused||scrollY>$('#stage').offsetHeight)))return
+if(!paused)t+=Math.min(60,now-last)*.00042;last=now;dirty=false
+c.clearRect(0,0,w,h);let mobile=w<761,R=mobile?Math.min(w*.47,h*.225):Math.min(w*.245,h*.42),x0=w*(mobile?.62:.76),y0=h*(mobile?.675:.475),u=phase,a=Math.floor(u),tone=scenes[a][3]+(scenes[Math.min(2,a+1)][3]-scenes[a][3])*(u-a)
+c.save();c.translate(x0,y0);c.rotate(-.46+u*.43+my*.14);c.globalCompositeOperation='lighter'
+let glow=c.createRadialGradient(0,0,1,0,0,R*1.35);glow.addColorStop(0,'hsla('+tone+',90%,55%,.2)');glow.addColorStop(1,'transparent');c.fillStyle=glow;c.fillRect(-2*R,-2*R,4*R,4*R)
+for(let j=0;j<480;j++){let a=j*13.732+t*.13,r=R*(.4+(j*13.398%1)*1.18);c.fillStyle='rgba(192,217,255,'+(.22+.2*Math.sin(j+t))+')';c.fillRect(r*Math.cos(a),r*Math.sin(a),j%3*.8,j%3*.8)}
+let gold=true
+for(let j=0;j<116;j++){let v=j/115,q=v*1.8+t+mx*.55+u*.8;c.beginPath()
+for(let k=0;k<=200;k++){let b=k*Math.PI/100,l=b*3+q,z=Math.sin(l)*.38+.16*Math.sin(2*b+t),r=.78+.22*Math.cos(l)+.23*v,X=r*Math.cos(b),Y=r*Math.sin(b),f=.71+.16*Math.sin(q+u),d=1/(1+.16*z);c.lineTo(R*d*X,R*d*(Y*f+z*(1.18-f)+.28*Math.sin(b*2-q)*u))}
+let warm=gold&&(j<4||j===83||j>112);c.strokeStyle=warm?'rgba(255,192,108,.68)':'hsla('+(tone+v*31)+',100%,'+(46+v*30)+'%,'+(.19+.17*Math.pow(Math.cos(v*13),6))+')';c.lineWidth=warm?1:.85;c.stroke()}
+c.restore()}
+resize();requestAnimationFrame(draw)
+
+const examples=[["游戏出海","阿拉伯语市场首发运营","新游戏进入阿拉伯语市场，主播解说、游戏界面和客服回复需要使用同一套术语。首发前核对技能名称和组队指令，首发后将直播间反复出现的问题整理成新手指南。","双语术语表","首发直播台本","玩家问题追踪表"],["内容营销","游戏预告片的海外发行版本","以一段实机对战为例，面向核心玩家的版本保留完整操作和技能衔接，面向新玩家的版本先展示任务目标。为各渠道分别制作横竖屏剪辑、字幕与配音。","镜头与素材清单","分渠道剪辑版本","多语种字幕与配音稿"],["文化影像","古村落建筑与地方记忆","以清晨的村落为开场，从山脊、屋面到街巷，沿居民日常行走的路线讲述聚落的变迁。拍摄前用 AI 辅助分镜预演，结合地方档案核对建筑年代和空间关系。","地方史料索引","镜头设计与勘景清单","文化主题片样稿"]]
+const films=[...document.querySelectorAll('.pick')]
+function reveal(j,move=false){
+ const scene=$('#cinematic');scene.dataset.frame=j;scene.style.setProperty('--frame',[-16.3,-49.7,-83.45][j]+'%')
+ if(move&&!reduce)scene.animate([{opacity:.35},{opacity:1}],{duration:360})
+ const [area,heading,description,...out]=examples[j];$('#sample').style.setProperty('--case',['#89d7ff','#ffbea9','#8aecd1'][j])
+ $('#number').textContent='方案示例　/　'+area;$('#question').textContent=heading;$('#answer').textContent=description;$('.scope ol').innerHTML=out.map(x=>'<li>'+x+'</li>').join('')
+ films.forEach((item,k)=>item.setAttribute('aria-pressed',k===j))
+ if(move){if(!reduce)$('#sample').animate([{opacity:.3},{opacity:1}],{duration:320})}
+}
+reveal(0)
+films.forEach((item,k)=>item.onclick=()=>reveal(k,true))
+$('#showFlow').onclick=()=>$('#ticket').showModal()
+const catalog=[["海外游戏客服","PLAYER SUPPORT","按市场安排客服班次，处理账号、支付和玩法咨询。玩家遇到异常时，客服记录版本、设备和复现步骤，交给研发跟进。","可按项目约定语言与服务时段，包括 7×24 小时轮班方案。","多语言问答库｜工单分级表｜问题追踪记录"],["本地化翻译","LOCALIZATION","把角色、道具、技能名称整理成术语库，再翻译游戏界面、商店介绍和版本公告。结合实际画面检查断行、文字溢出和阅读方向。","语种方案可涵盖英、日、韩、西、葡、马来、法、土耳其及俄语，具体以项目确认为准。","双语术语表｜译文对照稿｜界面适配清单"],["美术制作","GAME ART","从游戏实机、角色设定和核心玩法中选出最有辨识度的画面，制作商店封面、活动主视觉和广告图。","同一套主视觉按商店、社区和投放渠道分别适配构图与文案。","活动主视觉｜商店截图｜多尺寸广告图"],["视频制作","VIDEO PRODUCTION","围绕新手体验、关键对战或剧情转折制作实机剪辑与真人拍摄素材。针对不同市场调整旁白、字幕和首屏画面。","同一条素材可采用不同开场，比较观众在哪一段继续观看或退出。","拍摄脚本｜分镜设计｜多版本推广片"],["舆情监测","SOCIAL LISTENING","跟踪玩家在 Steam、Discord、YouTube、TikTok 等平台的公开讨论，按市场统计新增帖子和评论，区分正面评价、负面反馈与玩家建议。","日报保留原帖链接与截图，方便运营人员定位争议来源，并对比版本更新前后的变化。","舆情日报｜评价分布图｜重点问题索引"],["校园电竞赛事","CAMPUS ESPORTS","面向高校组织招募、报名和分组，编排线上预选与线下决赛，统筹裁判、解说及赛事直播。","赛前明确赛制和争议处理办法，赛后整理对阵结果、精彩片段与参赛反馈。","赛事规程｜赛程对阵表｜赛事复盘"],["高校校园地推","CAMPUS ACTIVATION","按校园活动场地设计游戏试玩、组队挑战和社群招募，安排展位物料、体验动线与现场讲解。","将现场咨询、体验反馈与后续社群活动衔接，帮助发行团队判断不同玩法的吸引力。","活动排期｜展位物料｜体验反馈汇总"],["游戏直播","GAME STREAMING","为海外新游首发和版本活动策划直播，安排本地语言解说、玩家组队陪玩、实机教学与评论区答疑。","以阿拉伯语直播为例，开播前统一游戏术语，结束后将高频提问整理成新手指南。","直播台本｜互动流程｜直播切片"]]
+const cases9=[['fees9','9 个语种的客服排班与历史费用'],['jp9','日语社区 · 新玩家入群指引'],['ua9','从静态广告到实机剪辑'],['ua9','三种获客素材如何分工'],['report9','279 条玩家评论的月度对比'],null,null,['stream11','查看阿拉伯语直播与双语台本']]
+document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(!link)return;const el=document.getElementById(link.hash.slice(1));if(el?.tagName==='DETAILS')el.open=true})
+function openData9(){const el=document.getElementById(location.hash.slice(1));if(el?.tagName==='DETAILS')el.open=true}
+openData9();window.addEventListener('hashchange',openData9)
+const controls=[...document.querySelectorAll('#skills button')]
+function setService(n){
+ const a9=$('#bridge9'),d9=cases9[n]
+ a9.style.display=d9?'block':'none'
+ if(d9){a9.href='#'+d9[0];a9.textContent='案例参阅　/　'+d9[1]+'　↘'}
+ const [name,en,desc,note,out]=catalog[n], panel=$('#readout')
+ controls.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ panel.style.setProperty('--accent',controls[n].style.getPropertyValue('--accent'))
+ $('#icon').replaceChildren(controls[n].querySelector('svg').cloneNode(true))
+ $('#readout small').textContent='0'+(n+1)+'  /  '+en
+ $('#readout h3').textContent=name;$('#readout p').textContent=desc;$('#readout .note').textContent=note
+ $('#loot').innerHTML=out.split('｜').map(x=>'<span>'+x+'</span>').join('')
+ if(!reduce&&n!==0)panel.animate([{opacity:.65,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220})
+}
+controls.forEach((b,n)=>b.onclick=()=>setService(n));setService(0)
+document.querySelectorAll('#months8 button').forEach((button,i,buttons)=>button.addEventListener('click',()=>{
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+ document.querySelectorAll('.report8').forEach((panel,k)=>panel.hidden=i!==k)
+}))
+
+;(()=>{
+const data=[["archive2.jpeg","游戏主题封面","原项目介绍中的场景视觉。"],["archive3.jpeg","海外服务分布","从长沙、香港到马来西亚，查看项目的跨地区服务布局。"],["archive4.png","区域站点地图","原项目区域布局图。"],["archive15.jpeg","游戏主题尾页","原演示资料的游戏主题画面。"],["archive5.png","出海游戏样本 01","原案例列举的游戏图标，展示项目所涉及的产品类型。"],["archive6.png","出海游戏样本 02","原案例列举的游戏图标，展示项目所涉及的产品类型。"],["archive7.jpeg","出海游戏样本 03","原案例列举的游戏图标，展示项目所涉及的产品类型。"],["archive8.png","出海游戏样本 04","原案例列举的游戏图标，展示项目所涉及的产品类型。"],["archive10.png","新人入群公告","用日语引导玩家阅读规则、介绍自己，并邀请他们加入 Discord。"],["archive11.png","Discord 频道运营","分开设置咨询、游戏交流、攻略讨论与同人创作频道。"],["archive12.png","社区与传播渠道","原稿列出的海外平台，涵盖视频、社交媒体与即时通讯。"],["archive14.png","5 月 · 139 条评论","保留原表的泰语反馈与中文译文，方便核对玩家对外挂、登录和排位时段的意见。"],["archive13.png","6 月 · 140 条评论","按正面和负面反馈统计，进一步拆分卡顿、闪退及计分机制等问题。"]], light=$('#light10'),zoom=$('#zoom10'),pic=zoom.querySelector('img'),tabs10=[...document.querySelectorAll('#filters10 button')],groups=[...document.querySelectorAll('.files10')]
+let at=0
+tabs10.forEach((b,i)=>b.onclick=()=>{groups.forEach((g,j)=>{g.hidden=j!==i;tabs10[j].setAttribute('aria-pressed',i===j)})})
+function show10(i){
+ const ix=2-tabs10.findIndex(b=>b.getAttribute('aria-pressed')==='true'),base=[0,8,11][ix],count=groups[ix].querySelectorAll('button').length
+ at=base+((i-base+count)%count)
+ const [src,t,p]=data[at]
+ pic.src=src;pic.alt=t;light.querySelector('strong').textContent=(ix===2?13-at:at-base+1)+' / '+count+'　'+t;light.querySelector('p').textContent=p
+ zoom.classList.remove('large');$('#full10').textContent='放大查看';zoom.scrollTo(0,0);if(!light.open)light.showModal()
+}
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>show10(+b.dataset.img))
+$('#exit10').onclick=()=>light.close();$('#next10').onclick=()=>show10(at+1);$('#prev10').onclick=()=>show10(at-1)
+$('#full10').onclick=pic.onclick=()=>{$('#full10').textContent=zoom.classList.toggle('large')?'适应窗口':'放大查看'}
+light.onkeydown=e=>{if(e.key==='ArrowLeft')show10(at-1);if(e.key==='ArrowRight')show10(at+1)}
+document.querySelectorAll('[data-pop]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.pop).showModal())
+})()
+
+;(()=>{
+const head=$('header'),menu=$('#menu11'),links=[...head.querySelectorAll('nav a')],sections=links.map(a=>document.getElementById(a.hash.slice(1)))
+function toggle11(on){head.classList.toggle('expanded',on);menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'关闭':'菜单'}
+menu.onclick=()=>toggle11(!head.classList.contains('expanded'))
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle11(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&head.classList.contains('expanded')){toggle11(false);menu.focus()}})
+function locate11(){
+ const range=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+ head.classList.toggle('docked',scrollY>30)
+ $('#progress11').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/range))+')'
+ let active=sections.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.32)
+ if(scrollY>=range-3)active=links.length-1
+ links.forEach((a,n)=>{if(n===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+window.addEventListener('scroll',locate11,{passive:true});window.addEventListener('resize',locate11);locate11()
+const route=$('#route11')
+function slide11(j){phase=j;update();route.href=j?'#work':'#history';route.innerHTML=['浏览业务','查看营销方案','查看影像方案'][j]+' <span>↘</span>'}
+route.onclick=()=>{if(i>0)reveal(i)}
+tabs.slice(0,3).forEach((b,j)=>b.onclick=()=>slide11(j))
+function swipe11(el,change){
+ let start;el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+ el.addEventListener('touchend',e=>{if(!start||e.touches.length)return;let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.8)change(dx<0?1:-1);start=null},{passive:true})
+}
+swipe11($('.screen'),d=>slide11((i+d+3)%3))
+swipe11($('#zoom10'),d=>{if(!$('#zoom10').classList.contains('large'))$(d>0?'#next10':'#prev10').click()})
+const all=[...document.querySelectorAll('.file10')],sets=[...document.querySelectorAll('.files10')],buttons=[...document.querySelectorAll('#filters10 button')],expand=$('#expand11')
+const slides=[
+[12,2,'6 月 · Facebook 评论月报','40%','的评论为负面反馈','140 条评论里，84 条正面、56 条负面。负面反馈中，39 条没有说明具体问题。','report9','对比两个月的数据'],
+[11,2,'5 月 · Facebook 评论月报','27%','的评论为负面反馈','139 条评论里，93 条正面、38 条负面、8 条建议。外挂和登录问题占了 23 条负面反馈。','report9','查看反馈分类'],
+[9,1,'Discord · 社区运营','日语频道','怎样分流玩家提问？','咨询、组队、攻略和同人创作各有频道。玩家可以按主题找到讨论，也能把问题交给管理员。','jp9','查看日语社区流程'],
+[8,1,'日语社区 · 欢迎公告','入群引导','新玩家的第一条消息','欢迎公告把阅读规则、介绍自己和进入 Discord 放在一起，让新成员知道从哪里开始。','jp9','查看双语入群指引'],
+[1,0,'服务网络 · 海外市场','9 个国家','马来西亚事业中心服务范围','项目覆盖美国、日本、韩国、西班牙、葡萄牙、巴西、法国、土耳其和俄罗斯。','network9','查看服务网络'],
+[0,0,'游戏与市场 · 发行支持','游戏出海','从推广素材到玩家反馈','项目资料收录了四款游戏图标，以及静态广告图、实机剪辑和真人实拍三种获客素材的制作方式。','ua9','了解发行支持']]
+const feature=$('#feature11'),cover=$('#cover11'),im=cover.querySelector('img'),toggle=$('#auto16'),dots=$('#dots16'),meter=$('#meter16 i')
+let at16=0,opened=false,visible=false,paused=reduce,hover=false,timer=0,started=0,left=3000
+slides.forEach((s,k)=>{const dot=document.createElement('button');dot.setAttribute('aria-label','第 '+(k+1)+' 张，'+s[2]);dot.onclick=()=>go(k);dots.append(dot)})
+function clock(reset=false){
+ if(timer){clearTimeout(timer);timer=0;left=Math.max(80,left-(performance.now()-started))}
+ if(reset)left=3000
+ const running=visible&&!paused&&!opened&&!hover&&!document.hidden&&!document.querySelector('dialog[open]')&&!feature.matches(':has(:focus-visible)')
+ toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'开始自动翻页':'暂停自动翻页')
+ meter.style.transition='none';meter.style.transform='scaleX('+(1-left/3000)+')'
+ if(running){started=performance.now();void meter.offsetWidth;meter.style.transition='transform '+left+'ms linear';meter.style.transform='scaleX(1)';timer=setTimeout(()=>go(at16+1),left)}
+}
+function go(n){
+ at16=(n+slides.length)%slides.length
+ const [idx,group,name,number,headline,copy,target,label]=slides[at16]
+ const imgs=sets[group].querySelectorAll('button')
+ sets.forEach((el,j)=>{el.hidden=j!==group||!opened;el.dataset.group=j})
+ buttons.forEach((b,j)=>{b.dataset.n='0'+(j+1);b.setAttribute('aria-pressed',j===2-group)})
+ Array.from(dots.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===at16))
+ feature.dataset.slide=at16
+ const positions=[[0,1,2],[1,0,3],[2,0,1],[3,1,0],[4,0,1],[5,1,0]][at16]
+ feature.querySelectorAll('.sheet17').forEach((item,col)=>{
+   const pos=positions[col],id=slides[pos][0],src=all[id].querySelector('img').src,img=item.querySelector('img')
+   item.dataset.file=id
+   if(img.src!==src)img.src=src
+   const note=['6 月月报 · 140 条','5 月月报 · 139 条','日语社区 · 交流频道','日语社区 · 入群公告','海外服务分布','游戏主题封面'][pos]
+   item.querySelector('.label17').textContent=note
+   item.setAttribute('aria-label','放大查看'+note)
+   item.onclick=()=>{if(pos!==at16)go(pos);all[id].click()}
+ })
+ expand.textContent=(opened?'收起':'展开')+'本组原图　·　'+imgs.length+' 张';expand.setAttribute('aria-expanded',opened)
+ if(!reduce)feature.animate([{opacity:.55},{opacity:1}],{duration:340})
+ clock(true)
+ const next=new Image();next.src=all[slides[(at16+1)%slides.length][0]].querySelector('img').src
+}
+buttons.forEach((b,k)=>b.onclick=()=>go(k*2));expand.onclick=()=>{opened=!opened;go(at16)}
+$('#prev16').onclick=()=>go(at16-1);$('#next16').onclick=()=>go(at16+1)
+toggle.onclick=()=>{paused=!paused;hover=false;clock()}
+swipe11(feature,d=>go(at16+d))
+feature.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!hover){hover=true;clock()}})
+feature.addEventListener('pointerleave',()=>{hover=false;clock()})
+feature.addEventListener('focusin',()=>clock());feature.addEventListener('focusout',()=>requestAnimationFrame(()=>clock()))
+document.addEventListener('visibilitychange',()=>clock())
+document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>clock()).observe(d,{attributes:true,attributeFilter:['open']}))
+sets[2].prepend(sets[2].lastElementChild)
+go(0)
+new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.4;clock()},{threshold:[0,.4]}).observe(feature)
+for(const selector of ['.bar button:not(#pause)','#skills button','#filters10 button','.projects7 button','#months8 button']){
+const group=[...document.querySelectorAll(selector)]
+group.forEach((b,n)=>b.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const next=group[(n+(e.key==='ArrowRight'?1:-1)+group.length)%group.length];next.focus();next.click()}))
+}
+})()
+;(()=>{
+const modal=$('#cinema12'),v=modal.querySelector('video'),choose=[...modal.querySelectorAll('#list12 button')],names=['多语种客服 · 登录排查','游戏陪玩 · 双人会合','阿语直播 · 路线投票']
+function play12(k){
+ const path='mix14-'+k+'.mp4'
+ $('#name12').textContent=names[k];$('#direct12').href=path
+ choose.forEach((b,n)=>b.setAttribute('aria-pressed',n===k))
+ if(!modal.open)modal.showModal()
+
+ v.src=path;v.play().catch(()=>{})
+}
+document.querySelectorAll('[data-film]').forEach((b,k)=>b.onclick=()=>play12(k))
+choose.forEach((b,k)=>b.onclick=()=>play12(k))
+$('#close12').onclick=()=>modal.close()
+modal.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()})
+modal.onclick=e=>{if(e.target===modal&&e.target.getBoundingClientRect){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+})()</script></html>
